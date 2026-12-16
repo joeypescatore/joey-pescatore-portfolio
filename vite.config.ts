@@ -1,9 +1,25 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// dev-only: mirror the vercel.json redirect so /cccatalogs reaches the
+// static page instead of falling through to the SPA's 404
+const cccatalogsRedirect = {
+  name: 'cccatalogs-redirect',
+  configureServer(server: { middlewares: { use: (fn: (req: { url?: string }, res: { writeHead: (c: number, h: Record<string, string>) => void; end: () => void }, next: () => void) => void) => void } }) {
+    server.middlewares.use((req, res, next) => {
+      if (req.url === '/cccatalogs' || req.url === '/cccatalogs/') {
+        res.writeHead(302, { Location: '/cccatalogs/index.html' })
+        res.end()
+        return
+      }
+      next()
+    })
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cccatalogsRedirect],
   server: {
     // local API testing: run `vercel dev --listen 3001` separately (it only
     // needs to serve /api — its own frontend-serving is unused and can be
