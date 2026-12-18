@@ -1,4 +1,6 @@
 .post-page {
+  /* nothing inside the article should ever be able to widen the page */
+  overflow-x: clip;
   width: 100%;
   min-height: 100vh;
   background-color: #ffffff;
@@ -119,6 +121,7 @@
 }
 
 .post-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -382,5 +385,21 @@
 @media (prefers-reduced-motion: reduce) {
   .post-badge-shine {
     display: none;
+  }
+}
+
+/* On narrow screens the card is anchored to the whole header and spans its
+   width, instead of hanging 280px off the badge (which sits near the right
+   edge of a wrapped title and pushed the card off-screen). */
+@media (max-width: 820px) {
+  .post-badge {
+    position: static;
+  }
+
+  .post-badge-card {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: auto;
   }
 }
