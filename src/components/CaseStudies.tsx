@@ -4,6 +4,7 @@ import { IconCrossMedium } from '@central-icons-react/round-filled-radius-3-stro
 import { IconCheckmark1Medium } from '@central-icons-react/round-filled-radius-3-stroke-2/IconCheckmark1Medium'
 import { caseStudies } from '../data/portfolio'
 import { useCursorPreview } from '../hooks/useCursorPreview'
+import { NewBadge } from './NewBadge'
 import { staggerDelay } from '../utils/stagger'
 import './CaseStudies.css'
 
@@ -139,7 +140,10 @@ export function CaseStudies() {
             const rowClassName = `case-study-row${hoveredIndex === index ? ' is-active' : ''}`
             const content = (
               <>
-                <div className="case-study-title">{item.title}</div>
+                <div className="case-study-title-group">
+                  <div className="case-study-title">{item.title}</div>
+                  <NewBadge addedOn={item.addedOn} />
+                </div>
                 <div className="case-study-right">
                   <div className="case-study-company">{item.company}</div>
                   <span className="case-study-arrow">&#8594;</span>

@@ -39,6 +39,8 @@ type CaseStudy = {
   year: string
   href?: string
   slug?: string
+  /** YYYY-MM-DD. Shows the blue New chip for NEW_BADGE_DAYS after this date. */
+  addedOn?: string
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -78,17 +80,20 @@ type Writing = {
   comingSoon?: boolean
   badge?: string
   slug?: string
+  /** YYYY-MM-DD. Shows the blue New chip for NEW_BADGE_DAYS after this date. */
+  addedOn?: string
 }
 
 export const writings: Writing[] = [
   {
-    title: 'The Ten-Year Plateau of Voice',
-    date: 'Coming Soon',
-    comingSoon: true,
+    title: 'Proximity Thinking',
+    date: 'Dec 2026',
+    slug: 'proximity-thinking',
+    addedOn: '2026-12-17',
   },
 ]
 
-export const sideProjects = [
+export const sideProjects: { title: string; description: string; image: string; href: string; addedOn?: string }[] = [
   {
     title: 'Inkin',
     description: 'Coming Soon',

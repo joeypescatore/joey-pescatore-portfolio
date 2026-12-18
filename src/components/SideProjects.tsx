@@ -1,5 +1,6 @@
 import { sideProjects } from '../data/portfolio'
 import { useCursorPreview } from '../hooks/useCursorPreview'
+import { NewBadge } from './NewBadge'
 import { staggerDelay } from '../utils/stagger'
 import './SideProjects.css'
 
@@ -28,7 +29,10 @@ export function SideProjects() {
               className={`side-project-row${hoveredIndex === index ? ' is-active' : ''}`}
               onMouseEnter={() => setHoveredIndex(index)}
             >
-              <div className="side-project-title">{item.title}</div>
+              <div className="side-project-title-group">
+                <div className="side-project-title">{item.title}</div>
+                <NewBadge addedOn={item.addedOn} />
+              </div>
               <div className="side-project-right">
                 <div className="side-project-description">{item.description}</div>
                 <span className="side-project-arrow">&#8594;</span>

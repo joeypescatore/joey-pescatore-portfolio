@@ -29,6 +29,18 @@
   opacity: 0.35;
 }
 
+.side-project-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.side-project-title-group .side-project-title {
+  flex: 0 1 auto;
+}
+
 .side-project-title {
   flex: 1;
   min-width: 0;
