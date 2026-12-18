@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/writing/proximity-thinking",
+      "destination": "/_pages/writing/proximity-thinking.html"
+    },
+    {
+      "source": "/eventual",
+      "destination": "/_pages/eventual.html"
+    },
+    {
+      "source": "/wavform",
+      "destination": "/_pages/wavform.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

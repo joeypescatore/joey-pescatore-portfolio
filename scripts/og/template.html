@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:#fff;font-family:'OGFont',Georgia,serif}
+.mark{position:absolute;right:-311px;bottom:-499px;width:1100px;height:1100px;background:#EFEFEF;
+  -webkit-mask:url('../../public/favicon-light.png') center/contain no-repeat}
+h1{position:absolute;z-index:1;left:52px;bottom:48px;width:1096px;color:#000;font-weight:400;
+  line-height:1;letter-spacing:-0.01em;font-size:100px}
+</style></head><body>
+<div class="mark"></div>
+<h1 id="t"></h1>
+<script>
+const q=new URLSearchParams(location.search);
+const face=new FontFace('OGFont',`url(${q.get('font')})`);
+face.load().then(f=>{document.fonts.add(f);
+  const t=document.getElementById('t'); t.textContent=q.get('title');
+  // One line when it can be big, otherwise wrap and shrink to at most 3 lines.
+  t.style.whiteSpace='nowrap'; t.style.width='auto'; t.style.display='inline-block';
+  const w=t.getBoundingClientRect().width;
+  let s=Math.min(138,925/w*100);
+  t.style.display='';
+  if(s<90){ t.style.whiteSpace='normal'; t.style.width='1000px'; s=92; t.style.fontSize=s+'px';
+    while(t.getBoundingClientRect().height>3.05*s && s>40){s-=2;t.style.fontSize=s+'px'} }
+  else t.style.fontSize=s+'px';
+  document.title='ready';
+});
+</script></body></html>
