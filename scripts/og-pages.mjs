@@ -12,7 +12,7 @@ export const pages = [
     path: '/writing/proximity-thinking',
     file: 'writing/proximity-thinking',
     ogTitle: 'Proximity Thinking',
-    title: 'Proximity Thinking (The things we let in our heads) | Joey Pescatore',
+    title: 'Proximity Thinking (The Things We Let In Our Heads) | Joey Pescatore',
     description:
       'How the world we see online gets mistaken for the world as it is, and a habit for building a filter between what you see and what you believe.',
     image: '/og/proximity-thinking.png?v=1',

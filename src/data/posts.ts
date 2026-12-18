@@ -38,7 +38,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: 'proximity-thinking',
-    title: 'Proximity Thinking (The things we let in our heads)',
+    title: 'Proximity Thinking (The Things We Let In Our Heads)',
     date: 'Dec 17, 2026',
     audio: '/audio/proximity-thinking.mp3',
     verification: {
