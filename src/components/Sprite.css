@@ -148,7 +148,7 @@
      offsetWidth — measured directly in Sprite.tsx — already includes
      exactly what the pill should be wide enough for */
   padding: 4px 8px;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 400;
   transform: translateY(0);

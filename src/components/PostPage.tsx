@@ -4,6 +4,7 @@ import type { Post, Verification } from '../data/posts'
 import '@fontsource/spectral/400.css'
 import '@fontsource/spectral/400-italic.css'
 import { AudioPlayer } from './AudioPlayer'
+import { SiteNav } from './SiteNav'
 import './PostPage.css'
 
 // Inline markup: [1] footnote refs and *italic*.
@@ -142,8 +143,13 @@ function VerifiedBadge({ verification }: { verification: Verification }) {
 }
 
 export function PostPage({ post, onBack }: { post: Post; onBack: () => void }) {
+  // the last word and the verified badge are glued together so the badge can
+  // never wrap onto a line by itself; the rest of the title balances freely
+  const words = post.title.split(' ')
+  const lastWord = words.pop()
   return (
-    <div className="post-page">
+    <div className="post-page post-page--article">
+      <SiteNav />
       <div className="post-content">
         <aside className="post-aside">
           <button type="button" className="post-back-button" onClick={onBack}>
@@ -157,8 +163,11 @@ export function PostPage({ post, onBack }: { post: Post; onBack: () => void }) {
           <article className="post-article">
             <header className="post-header">
               <h1 className="post-title">
-                {post.title}
-                {post.verification && <VerifiedBadge verification={post.verification} />}
+                {words.join(' ')}{' '}
+                <span className="post-title-tail">
+                  {lastWord}
+                  {post.verification && <VerifiedBadge verification={post.verification} />}
+                </span>
               </h1>
               <time className="post-date">{post.date}</time>
             </header>

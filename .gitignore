@@ -26,3 +26,7 @@ dist-ssr
 .vercel
 .env*
 !.env.example
+
+# private style-reference clips (local preview only, never committed)
+public/home/ref/*
+!public/home/ref/.gitkeep

@@ -1,0 +1,160 @@
+.vl {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px 140px;
+  background: #050a16;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* video fills the viewport, cropped to cover (Figma: object-cover, centered) */
+.vl-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* black & white — remove this line to get the color back */
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.vl-column {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  mix-blend-mode: plus-lighter;
+}
+
+.vl-mark {
+  display: block;
+  width: 40px;
+  height: 43.2578px;
+}
+
+.vl-nav {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.vl-nav a {
+  color: #fff;
+  text-decoration: none;
+}
+.vl-nav a {
+  transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.vl-nav a:hover {
+  opacity: 0.6;
+  transition-duration: 0.15s;
+}
+
+/* film grain over the video (under the logo + nav). Tiny SVG noise tile,
+   jittered in steps so it flickers like real grain. Tune --grain (0.1–0.35)
+   for more/less. */
+.vl {
+  --grain: 0.22;
+}
+.vl::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.8' intercept='-0.4'/><feFuncG type='linear' slope='1.8' intercept='-0.4'/><feFuncB type='linear' slope='1.8' intercept='-0.4'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+  animation: vl-grain 0.6s steps(6) infinite;
+}
+@keyframes vl-grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-6%, 4%); }
+  33% { transform: translate(5%, -7%); }
+  50% { transform: translate(-3%, 8%); }
+  67% { transform: translate(7%, 3%); }
+  83% { transform: translate(-8%, -4%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl::after {
+    animation: none;
+  }
+}
+
+/* intro: the mark fades/scales in dead-center, holds a beat, then glides up
+   to its resting spot while the nav links reveal left → right.
+   The column is centered as a whole (links reserve their space while
+   invisible), so the mark sits ~26px above true center at rest — half of
+   link height (20) + gap (32) — which is the offset it starts from. */
+.vl-mark {
+  animation: vl-mark-in 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vl-mark-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.88);
+    filter: blur(6px);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(26px) scale(1);
+    filter: blur(0);
+  }
+  58% {
+    transform: translateY(26px) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.vl-nav a {
+  /* `backwards`, not `both`: once the intro ends the animation must release
+     opacity, otherwise its held end-frame would override the :hover dip */
+  animation: vl-link-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(1.25s + var(--i, 0) * 0.14s);
+}
+@keyframes vl-link-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+.vl-bg {
+  animation: vl-bg-in 1.2s ease-out both;
+}
+@keyframes vl-bg-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-mark,
+  .vl-nav a,
+  .vl-bg {
+    animation: none;
+  }
+}

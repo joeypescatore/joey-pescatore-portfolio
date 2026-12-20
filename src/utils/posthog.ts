@@ -21,4 +21,16 @@ posthog.init('phc_AyLY4ysXHVNDsTSh5bA6yto9UTvF8ct4LGoExrbEkDoT', {
   capture_pageview: false,
 })
 
+// Keep my own visits out of the numbers. PostHog remembers an opt-out in this
+// browser's storage, so it survives IP changes (home, phone data, VPN) —
+// something an IP filter can't do. Visit the site once per browser/device
+// with ?notrack to switch tracking off, and ?track to turn it back on.
+// localhost (dev server / preview) is never tracked.
+const params = new URLSearchParams(window.location.search)
+if (params.has('track')) posthog.opt_in_capturing()
+if (params.has('notrack')) posthog.opt_out_capturing()
+if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+  posthog.opt_out_capturing()
+}
+
 export { posthog }

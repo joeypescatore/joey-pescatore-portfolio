@@ -1,0 +1,144 @@
+/* Information.
+   Desktop: text left and right, photo in the middle (plain, in color).
+   Tablet/phone: photo fixed at the center of the viewport and all the text
+   scrolls over it in white + difference blending. */
+
+.info-photo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 220px;
+  aspect-ratio: 2 / 3;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: #eee;
+}
+.info-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.info {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 32px;
+  align-items: start;
+  padding: 120px 24px 80px;
+  min-height: 100svh;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.info-side {
+  display: contents;
+}
+.info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-right: 16px;
+}
+.ib {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ib-title {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.ib-text {
+  margin: 0;
+  max-width: 300px;
+  text-wrap: pretty;
+}
+.ib-text + .ib-text {
+  margin-top: 12px;
+}
+.ib-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ib-dim {
+  opacity: 0.6;
+}
+.info a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.info a:hover {
+  opacity: 0.6;
+  transition-duration: 0.15s;
+}
+
+@media (max-width: 560px) {
+  .info-photo {
+    width: 170px;
+  }
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 96px 24px 64px;
+  }
+  .info-col {
+    padding-right: 0;
+  }
+}
+
+/* desktop */
+@media (min-width: 901px) {
+  .ps {
+    position: relative;
+  }
+  .info-photo {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    width: 360px;
+    transform: translateX(-50%);
+  }
+  .info {
+    grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
+    column-gap: 56px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 120px 32px 80px;
+    min-height: 0;
+    color: #111;
+    mix-blend-mode: normal;
+  }
+  .info-side {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .info-side:first-of-type {
+    grid-column: 1;
+    max-width: 300px;
+    justify-self: end;
+  }
+  .info-side:last-of-type {
+    grid-column: 3;
+    max-width: 340px;
+  }
+  .info-col {
+    padding-right: 0;
+  }
+  .ib-dim {
+    opacity: 1;
+    color: rgba(0, 0, 0, 0.4);
+  }
+}

@@ -1,0 +1,105 @@
+.sn {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  /* no backing: white logo + links with difference blending, so they read
+     black on the white page and flip light over anything dark under them */
+  mix-blend-mode: difference;
+  pointer-events: none; /* only the logo + links catch the mouse */
+}
+.sn > * {
+  pointer-events: auto;
+}
+.sn-logo {
+  display: inline-flex;
+  transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.sn-logo:hover {
+  opacity: 0.6;
+  transition-duration: 0.15s;
+}
+.sn-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.sn-link {
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.sn-link.is-active {
+  opacity: 1;
+}
+.sn-link:hover {
+  opacity: 0.7;
+  transition-duration: 0.15s;
+}
+.sn-link.is-active:hover {
+  opacity: 0.6;
+}
+
+.ps {
+  min-height: 100svh;
+  background: #ffffff;
+  color: #111;
+}
+.ps-column {
+  width: 500px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 120px 0 140px;
+  display: flex;
+  flex-direction: column;
+}
+.ps-column--wide {
+  width: 640px;
+}
+/* the section components bring their own top padding (48px) — trim the first.
+   Writings pads the <section> itself; Case Studies / Projects pad an inner
+   wrapper, so that has to be trimmed too or Work starts 48px lower. */
+.ps-column > section:first-child,
+.ps-column > section:first-child > .case-studies-content,
+.ps-column > section:first-child > .side-projects-content {
+  padding-top: 0;
+}
+@media (max-width: 768px) {
+  .sn {
+    padding: 16px 24px;
+  }
+  .ps-column {
+    padding-top: 88px;
+  }
+}
+@media (max-width: 480px) {
+  .sn-links {
+    gap: 16px;
+  }
+  .ps-column {
+    padding-bottom: 72px;
+  }
+}
+
+/* the "New" chip doesn't belong on the new pages */
+.ps .new-badge {
+  display: none;
+}
+
+/* match the 12px type used on Information (home-page versions stay 14px) */
+.ps .section-label,
+.ps .writing-title,
+.ps .writing-date,
+.ps .writing-arrow {
+  font-size: 12px;
+  line-height: 16px;
+}

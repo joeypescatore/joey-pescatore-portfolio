@@ -49,7 +49,7 @@
    top-padding scale instead of drifting apart */
 @media (max-width: 768px) {
   .post-content {
-    padding-top: 32px;
+    padding-top: 80px;
   }
 }
 
@@ -60,7 +60,7 @@
   padding: 0;
   border: none;
   background: none;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -83,7 +83,7 @@
 }
 
 .post-chapters-list a {
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -130,15 +130,22 @@
 
 .post-title {
   margin: 0;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  /* spread the words evenly across lines so a short last line never happens */
+  text-wrap: balance;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   color: #111111;
 }
 
+.post-title-tail {
+  /* last word + badge stay on one line */
+  white-space: nowrap;
+}
+
 .post-date {
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -158,9 +165,9 @@
 
 .post-section-heading {
   margin: 0;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 20px;
   color: #111111;
 }
@@ -189,7 +196,7 @@
 }
 
 .post-footnotes li {
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 400;
   line-height: 18px;
@@ -297,8 +304,10 @@
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-weight: 400;
+  /* the title tail is nowrap; the card must wrap its own text */
+  white-space: normal;
   cursor: default;
   opacity: 0;
   transform: translateY(-4px);
@@ -402,4 +411,27 @@
     right: 0;
     width: auto;
   }
+}
+
+/* writing articles use the 12px UI type from the Information page;
+   case study pages (which share this stylesheet) stay at 14px */
+.post-page--article .post-back-button,
+.post-page--article .post-chapters-list a,
+.post-page--article .post-title,
+.post-page--article .post-date,
+.post-page--article .post-section-heading,
+.post-page--article .audio-time,
+.post-page--article .audio-speed {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Case studies (Eventual, Wavform) use the sans UI font throughout. Only
+   Writing articles (.post-page--article) get the serif body text above. */
+.post-page:not(.post-page--article) .post-paragraph,
+.post-page:not(.post-page--article) .post-quote,
+.post-page:not(.post-page--article) .post-list {
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
 }

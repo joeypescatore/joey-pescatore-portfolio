@@ -19,7 +19,7 @@
 }
 
 .not-found-eyebrow {
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -28,7 +28,7 @@
 
 .not-found-title {
   margin: 0;
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -36,7 +36,7 @@
 }
 
 .not-found-link {
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

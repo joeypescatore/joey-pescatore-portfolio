@@ -1,0 +1,159 @@
+.wc {
+  --wc-tile-radius: 4px;
+  --wc-chip-radius: 6px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wc.is-dragging {
+  cursor: grabbing;
+}
+/* intro, measured off Cosmos: the whole canvas starts washed out, heavily
+   blurred and zoomed OUT to about 60% around the middle of the screen, then
+   zooms in to full size while the blur clears. Opacity comes up first. */
+.wc-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation:
+    wc-zoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    wc-fade 0.18s ease-out backwards;
+}
+@keyframes wc-zoom {
+  from {
+    transform: scale(0.6);
+    filter: blur(30px);
+  }
+  to {
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes wc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.wc-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.wc-tile {
+  position: absolute;
+  font-family: 'Geist', system-ui, sans-serif;
+}
+.wc-media {
+  position: relative;
+  overflow: hidden;
+  /* Cosmos rounds its tiles only slightly */
+  border-radius: var(--wc-tile-radius);
+  background: #f1f1f1;
+}
+.wc-tile.is-link .wc-media {
+  cursor: pointer;
+}
+.wc-media img,
+.wc-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* hover: the media dims, and two chips (what it is, then a descriptor) appear
+   bottom-left: low-opacity black with a background blur, nothing else */
+.wc-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.wc-tile:hover .wc-media::after,
+.wc-tile:focus-within .wc-media::after {
+  opacity: 1;
+}
+.wc-chips {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  /* no opacity here: an ancestor with opacity < 1 stops the chips'
+     backdrop-filter from seeing the image, so the blur popped in late.
+     The fade lives on each chip instead. */
+  transform: translateY(4px);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+.wc-chip {
+  padding: 5px 9px;
+  border-radius: var(--wc-chip-radius);
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: opacity;
+}
+.wc-tile:hover .wc-chips,
+.wc-tile:focus-within .wc-chips {
+  transform: none;
+}
+.wc-tile:hover .wc-chip,
+.wc-tile:focus-within .wc-chip {
+  opacity: 1;
+}
+.wc-gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  animation: wc-shake 0.4s ease;
+}
+.wc-gate input {
+  width: 70%;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  background: none;
+  outline: none;
+  text-align: center;
+  font: inherit;
+  font-size: 12px;
+}
+@keyframes wc-shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc-zoom { animation: none; }
+  .wc-gate { animation: none; }
+  .wc-chips,
+  .wc-chip,
+  .wc-media::after { transition: none; }
+}
