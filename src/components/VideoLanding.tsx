@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import mark from '../assets/home/mark.svg'
 import './VideoLanding.css'
@@ -6,6 +7,11 @@ import './VideoLanding.css'
 // video behind a centered column — logo mark over Work / Writing / Information.
 // Links aren't wired up yet (placeholders), per the design handoff.
 export function VideoLanding() {
+  useEffect(() => {
+    document.documentElement.classList.add('vl-lock')
+    return () => document.documentElement.classList.remove('vl-lock')
+  }, [])
+
   // local-only style test: open /?ref to swap in public/home/ref/bg.mp4
   // (gitignored — a reference clip dropped there for preview, never shipped)
   const ref = new URLSearchParams(window.location.search).has('ref')

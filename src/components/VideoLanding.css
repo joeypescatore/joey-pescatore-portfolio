@@ -1,6 +1,8 @@
 .vl {
-  position: relative;
-  min-height: 100svh;
+  /* pinned to the screen: the home page never scrolls (the fixed box also
+     tracks the mobile browser toolbar, which a plain 100vh does not) */
+  position: fixed;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,4 +159,12 @@
   .vl-bg {
     animation: none;
   }
+}
+
+/* the home page has nothing to scroll to, so stop the page (and the rubber-band
+   bounce on phones) from moving while it is showing */
+html.vl-lock,
+html.vl-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }

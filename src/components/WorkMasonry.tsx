@@ -22,11 +22,11 @@ export function WorkMasonry() {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
-  const cols = vw < 640 ? 2 : 3
+  const cols = vw < 640 ? 1 : 3
   const pad = vw < 640 ? 16 : 32
   const content = vw - pad * 2
   const tw = content / (cols + 0.15 * (cols - 1))
-  const gap = tw * 0.15
+  const gap = cols === 1 ? 24 : tw * 0.15
 
   // each tile goes to whichever column is currently shortest
   const heights = Array(cols).fill(0)
