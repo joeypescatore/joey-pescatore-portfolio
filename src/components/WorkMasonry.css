@@ -18,3 +18,14 @@
 .wm-cell {
   position: relative;
 }
+
+/* first-visit intro: tiles in view rise and fade in, staggered by --d */
+.wm-rise {
+  animation: wm-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
+}
+@keyframes wm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}

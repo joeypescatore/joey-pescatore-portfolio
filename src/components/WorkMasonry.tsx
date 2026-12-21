@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { items, Tile } from './WorkCanvas'
 import './WorkCanvas.css'
 import './WorkMasonry.css'
@@ -22,6 +22,31 @@ export function WorkMasonry() {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
+  // First visit to Work in this browser session only: whatever is on screen
+  // rises in, quickly, one tile just after another. Runs before paint so the
+  // tiles never flash at their final spot first.
+  const root = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    let seen = false
+    try {
+      seen = sessionStorage.getItem('work-intro') === '1'
+      sessionStorage.setItem('work-intro', '1')
+    } catch {
+      /* storage blocked: treat as seen, skip the animation */
+      seen = true
+    }
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cells = Array.from(root.current?.querySelectorAll<HTMLElement>('.wm-cell') ?? [])
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.top < window.innerHeight && r.bottom > 0)
+      .sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left)
+    cells.forEach(({ el }, i) => {
+      el.style.setProperty('--d', `${i * 70}ms`)
+      el.classList.add('wm-rise')
+      el.addEventListener('animationend', () => el.classList.remove('wm-rise'), { once: true })
+    })
+  }, [])
+
   const cols = vw < 640 ? 1 : 3
   const pad = vw < 640 ? 16 : 32
   const content = vw - pad * 2
@@ -38,7 +63,7 @@ export function WorkMasonry() {
   }
 
   return (
-    <div className="wm" style={{ padding: `96px ${pad}px 120px`, gap }}>
+    <div ref={root} className="wm" style={{ padding: `96px ${pad}px 120px`, gap }}>
       {columns.map((col, i) => (
         <div key={i} className="wm-col" style={{ width: tw, gap }}>
           {col.map((it) => (
