@@ -81,9 +81,24 @@
   transition: opacity 0.2s ease;
   pointer-events: none;
 }
-.wc-tile:hover .wc-media::after,
-.wc-tile:focus-within .wc-media::after {
+/* The overlay shows for: a mouse hovering (real-hover devices only), keyboard
+   focus, or a finger held down on a touch screen. It deliberately does not use
+   plain :hover or :focus-within: on phones those stay "stuck" on the last tile
+   you touched (and a tapped link tile keeps focus after you come back from its
+   new tab), which left more than one overlay showing. */
+@media (hover: hover) {
+  .wc-tile:hover .wc-media::after {
+    opacity: 1;
+  }
+}
+.wc-tile:focus-visible .wc-media::after,
+.wc-tile:has(:focus-visible) .wc-media::after {
   opacity: 1;
+}
+@media (hover: none) {
+  .wc-tile:active .wc-media::after {
+    opacity: 1;
+  }
 }
 .wc-chips {
   position: absolute;
@@ -119,13 +134,29 @@
   transition: opacity 0.2s ease;
   will-change: opacity;
 }
-.wc-tile:hover .wc-chips,
-.wc-tile:focus-within .wc-chips {
+@media (hover: hover) {
+  .wc-tile:hover .wc-chips {
+    transform: none;
+  }
+  .wc-tile:hover .wc-chip {
+    opacity: 1;
+  }
+}
+.wc-tile:focus-visible .wc-chips,
+.wc-tile:has(:focus-visible) .wc-chips {
   transform: none;
 }
-.wc-tile:hover .wc-chip,
-.wc-tile:focus-within .wc-chip {
+.wc-tile:focus-visible .wc-chip,
+.wc-tile:has(:focus-visible) .wc-chip {
   opacity: 1;
+}
+@media (hover: none) {
+  .wc-tile:active .wc-chips {
+    transform: none;
+  }
+  .wc-tile:active .wc-chip {
+    opacity: 1;
+  }
 }
 .wc-gate {
   position: absolute;
