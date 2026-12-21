@@ -3,11 +3,15 @@
      tracks the mobile browser toolbar, which a plain 100vh does not) */
   position: fixed;
   inset: 0;
+  /* with viewport-fit=cover the box runs under the notch and the Safari bars */
+  width: 100%;
+  height: 100lvh;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 96px 24px 140px;
-  background: #050a16;
+  background: #000;
   overflow: hidden;
   color: #fff;
 }
@@ -165,6 +169,7 @@
    bounce on phones) from moving while it is showing */
 html.vl-lock,
 html.vl-lock body {
+  background: #000;
   overflow: hidden;
   overscroll-behavior: none;
 }

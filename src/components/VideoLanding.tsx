@@ -9,7 +9,14 @@ import './VideoLanding.css'
 export function VideoLanding() {
   useEffect(() => {
     document.documentElement.classList.add('vl-lock')
-    return () => document.documentElement.classList.remove('vl-lock')
+    // tint the iPhone status bar / Safari chrome black while the video is showing
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const prev = meta?.getAttribute('content') ?? '#ffffff'
+    meta?.setAttribute('content', '#000000')
+    return () => {
+      document.documentElement.classList.remove('vl-lock')
+      meta?.setAttribute('content', prev)
+    }
   }, [])
 
   // local-only style test: open /?ref to swap in public/home/ref/bg.mp4

@@ -5,12 +5,18 @@
 
 .info-photo {
   position: fixed;
-  top: 50%;
+  /* Centered against the LARGE viewport (lvh), which never changes. A plain
+     50% follows the visible height, and that jumps every time the iPhone
+     Safari toolbar slides in or out while you scroll. */
+  top: 50vh;
+  top: 50lvh;
   left: 50%;
   z-index: 1;
   width: 220px;
   aspect-ratio: 2 / 3;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+  backface-visibility: hidden;
   overflow: hidden;
   background: #eee;
 }
@@ -109,6 +115,7 @@
     left: 50%;
     width: 360px;
     transform: translateX(-50%);
+    will-change: auto;
   }
   .info {
     grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
