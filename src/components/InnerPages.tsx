@@ -58,11 +58,11 @@ const clients = [
 ]
 
 const press = [
-  'Portfolio of the Week, UX Design Weekly (2026)',
-  'Featured Portfolio, Bestfolios (2026)',
-  'Featured Portfolio, Wall of Portfolios (2026)',
-  'Featured, Adobe Gen Create (2023)',
-  'Design Contest Winner, Design Buddies (2020)',
+  { label: 'Portfolio of the Week, UX Design Weekly (2026)', href: 'https://uxdesignweekly.com/issue-591/' },
+  { label: 'Featured Portfolio, Bestfolios (2026)', href: 'https://www.bestfolios.com/portfolio/joeypescatore' },
+  { label: 'Featured Portfolio, Wall of Portfolios (2026)', href: 'https://www.wallofportfolios.in/portfolios/joey-pescatore/' },
+  { label: 'Featured, Adobe Gen Create (2023)', href: 'https://www.instagram.com/adobegencreate/' },
+  { label: 'Design Contest Winner, Design Buddies (2020)', href: 'https://designbuddies.community' },
 ]
 
 function Block({ title, delay, children }: { title: string; delay: number; children: React.ReactNode }) {
@@ -138,7 +138,11 @@ export function InformationPage() {
             <Block title="Recognition" delay={3}>
               <ul className="ib-list">
                 {press.map((r) => (
-                  <li key={r}>{r}</li>
+                  <li key={r.label}>
+                    <a href={r.href} target="_blank" rel="noopener noreferrer">
+                      {r.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </Block>
