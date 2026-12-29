@@ -20,7 +20,7 @@
 .post-aside {
   position: fixed;
   top: 96px;
-  left: 80px;
+  left: 32px;
   width: 160px;
   display: flex;
   flex-direction: column;
@@ -83,7 +83,7 @@
 }
 
 .post-chapters-list a {
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -132,8 +132,8 @@
   margin: 0;
   /* spread the words evenly across lines so a short last line never happens */
   text-wrap: balance;
-  font-family: 'Geist', system-ui, sans-serif;
-  font-size: 14px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-size: 16px;
   font-weight: 500;
   line-height: 20px;
   color: #111111;
@@ -145,7 +145,7 @@
 }
 
 .post-date {
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -165,8 +165,8 @@
 
 .post-section-heading {
   margin: 0;
-  font-family: 'Geist', system-ui, sans-serif;
-  font-size: 14px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-size: 16px;
   font-weight: 600;
   line-height: 20px;
   color: #111111;
@@ -174,10 +174,10 @@
 
 .post-paragraph {
   margin: 0;
-  font-family: 'Spectral', Georgia, serif;
-  font-size: 16px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 26px;
+  line-height: 24px;
   color: #111111;
 }
 
@@ -236,10 +236,10 @@
   margin: 4px 0;
   padding: 0 0 0 16px;
   border-left: 3px solid rgba(0, 0, 0, 0.15);
-  font-family: 'Spectral', Georgia, serif;
-  font-size: 16px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 26px;
+  line-height: 24px;
   color: rgba(0, 0, 0, 0.6);
 }
 
@@ -249,9 +249,9 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: 'Spectral', Georgia, serif;
-  font-size: 16px;
-  line-height: 26px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
   color: #111111;
 }
 
@@ -413,13 +413,9 @@
   }
 }
 
-/* writing articles use the 12px UI type from the Information page;
-   case study pages (which share this stylesheet) stay at 14px */
+/* writing articles use the 12px UI type from the Information page for the
+   back button and audio controls; case study pages stay at 14px */
 .post-page--article .post-back-button,
-.post-page--article .post-chapters-list a,
-.post-page--article .post-title,
-.post-page--article .post-date,
-.post-page--article .post-section-heading,
 .post-page--article .audio-time,
 .post-page--article .audio-speed {
   font-size: 12px;
